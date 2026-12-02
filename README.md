@@ -20,21 +20,38 @@ exp1_boolean_min_tb.v	Verilog testbench
 exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
 ## Verilog Program
+```
+//gedit fun.v module fun ( input wire A, input wire B, output wire F ); assign F = (~A) | B ; // F = A' + B endmodule
 
+```
 
 
 ## TestBench Program
+```
+// gedit tb.v module tb; reg A, B; wire F; // Instantiate the design under test (DUT) fun uut ( .A(A), .B(B), .F(F) );
 
+initial begin
+    // ---- VCD dump setup ----
+    $dumpfile("fun.vcd");   // name of the VCD file to be generated
+    $dumpvars(0, tb);   // dump all signals in this testbench hierarchy
 
+    // ---- Apply all 4 input combinations ----
+    $monitor("Time=%0t A=%b B=%b | F=%b", $time, A, B, F);
 
+    A = 0; B = 0; #10;
+    A = 0; B = 1; #10;
+    A = 1; B = 0; #10;
+    A = 1; B = 1; #10;
 
+    #10 $finish;
+end
+endmodule
 
-
-
+```
     
 ## Truth Table
  
-<img width="795" height="311" alt="image" src="https://github.com/user-attachments/assets/dd4ba5b9-016b-4ae5-a693-f309c60c4c0e" />
+<img width="795" height="311" alt="image" src="https://github.com/user-attachments/assets/4b2cc736-9d56-4573-9a44-d24c14b57615" />
 
 ## Simulation Procedure
 STEP 1 – Open Terminal
@@ -83,8 +100,12 @@ F(A,B,C,D)=Σm(0,2,5,7,8,10,13,15), which simplifies to F=B'D'+BD.
 was minimized to F=B'D'+BD.
 and successfully implemented using Verilog HDL.
 
+<img width="895" height="279" alt="image" src="https://github.com/user-attachments/assets/30fbf6ba-59f0-4561-864f-9d8d5722d770" />
+
+
 ## OUTPUT
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/23bc2917-fc49-4a92-87fe-8f9b31519598" />
 
 
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis.
